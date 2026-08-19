@@ -1,1 +1,1 @@
-# Even-Integral
+See https://www.researchgate.net/publication/412747948_Even_integral_parts_of_powers_of_quadratic_Pisot_numbers
