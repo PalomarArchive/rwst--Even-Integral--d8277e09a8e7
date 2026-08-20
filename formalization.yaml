@@ -7,7 +7,7 @@ version: "v0.4"
 project:
   name: "Even integral parts of powers of quadratic Pisot numbers"
   description: >-
-    A Lean 4 / Mathlib development of a paper, which improves on a problem by Dubickas. 
+    A Lean 4 / Mathlib development of a paper, which improves on a problem by Dubickas.
     Dubickas (Glasgow Math. J. 48 (2006), 331–336) splits the reals α > 1 in
     two: α lies in 𝒵 when some real ξ ≠ 0 makes every integral part ⌊ξαⁿ⌋,
     n ≥ 1, even, and in 𝒮 otherwise. At α = 3/2 this is Mahler's question, and
@@ -24,12 +24,15 @@ project:
     and m ∣ b−1 — an exact congruence, not a confinement of fractional parts —
     and all but finitely many of those integral parts are then composite. The
     informal account is the companion paper doi:10.13140/RG.2.2.20582.79689.
-    The Lean was written by an AI agent under the direction and review of the
-    author; there is no sorry outside the deliberate placeholders in
-    Challenge.lean, no project-defined axiom, no native_decide, and Mathlib is
-    the only Lake dependency.
+    Credit divides as follows: the mathematical discovery and the formalization
+    are the AI agent's; the paper was written by the author and the agent
+    together; the direction and the review are the author's, who is responsible
+    for the mathematical content. There is no sorry outside the deliberate
+    placeholders in Challenge.lean, no project-defined axiom, no native_decide,
+    and Mathlib is the only Lake dependency.
   authors:
-    - "Ralf Stephan"
+    - "Ralf Stephan (direction, review, paper co-author)"
+    - "Claude Code, claude-opus-5 (mathematical discovery, formalization, paper co-author)"
   license: "CC0-1.0"
   responsible_maintainers:
     - "Ralf Stephan"
@@ -145,14 +148,16 @@ sources:
     author_endorsement: participated
     note: >-
       The source of record: its Theorems A–D are exactly the ten compared
-      declarations. Paper and formalization are by the same author, were
-      developed together, and are mutually faithful. Novelty was established
+      declarations. Paper and formalization come from the same collaboration,
+      were developed together, and are mutually faithful. A prior-art search was run
       before any claim, at gate G-1 of the project plan (2026-08-19, artifact
       plans/note-dubD1-G1.html): the forward-citation lane of [Dub06EO] is
       complete rather than sampled — five citing works in twenty years, all
       read, with OpenCitations v2, OpenAlex and Crossref agreeing on the four
       DOI-indexed ones — plus the Dubickas 𝒮/𝒵 corpus, 242 local PDFs and OEIS,
-      all negative.
+      all negative. Nothing anticipating Theorems A–D was found, but a search
+      that returns nothing does not establish priority: novelty is recorded as
+      unknown.
 
   - title: "Even and odd integral parts of powers of a real number"
     authors: ["Arturas Dubickas"]
@@ -218,18 +223,27 @@ automation:
       cost:
         wall_time: 3 hours
       role: >-
-        Sole author of the Lean: the nine modules of SZ/, the Comparator
-        challenge and solution modules, and the companion paper. Used with the
-        lean-lsp MCP server for goal inspection, Mathlib search and tactic
-        trials, driven turn by turn from a written plan that fixed the targets,
-        the cell decomposition and the hygiene gates. Per-session model ids were
-        not logged for the earlier milestones; Opus-class models throughout.
+        Mathematical discovery and formalization. The discovery: the closed-form
+        multiplier ξ = −β/(α−β), the sign-compensated trace-parity mechanism
+        behind Theorems A, C and D, and the five-cell decomposition that proves
+        Theorem B. The formalization: all Lean text — the nine modules of SZ/
+        and the Comparator challenge and solution modules. Paper authorship is
+        shared: the agent drafted and revised the prose of the companion paper,
+        which the author then reviewed. Used with the lean-lsp MCP server for
+        goal inspection, Mathlib search and tactic trials, and driven turn by
+        turn from a written plan, maintained under the author's direction, that
+        fixed the targets and the hygiene gates. Per-session model ids were not
+        logged for the earlier milestones; Opus-class models throughout.
     - method: manual
       models: []
       role: >-
-        The author chose the problem and the route, reviewed the statements
-        against the source paper, and takes sole responsibility for the
-        mathematical content. No language model is listed as a co-author.
+        Direction and review, and shared paper authorship. The author chose the
+        problem, set the targets and the hygiene gates, steered the work turn by
+        turn, reviewed every statement against the companion paper, and takes
+        sole responsibility for the mathematical content. The paper carries the
+        byline "Ralf Stephan" alone and credits the collaboration in its
+        Acknowledgements; the formalization credit recorded in project.authors
+        above is the agent's.
   spend_usd: "subscription-based usage ($100/month subscription; no separate API spend)"
   notes: >-
     Two independent checks ship with the repository: SZ/checks/d1check2.py
@@ -257,7 +271,8 @@ limitations:
     fixes no definition holes, so no compared statement can be hollowed out by a
     definition value supplied elsewhere.
   - >-
-    Residual limits of the G-1 novelty search: two peripheral references not
+    Novelty is unknown. The G-1 prior-art search found no anticipation of
+    Theorems A–D, but it has residual limits: two peripheral references not
     obtained and two unread; no zbMATH or MathSciNet review-text sweep, so a
     non-DOI citer that only a subscription index would surface is not excluded;
     the recreational literature sampled, not exhausted.
