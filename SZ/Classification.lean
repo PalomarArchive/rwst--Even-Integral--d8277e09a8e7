@@ -12,8 +12,8 @@ import Mathlib.Tactic.LinearCombination
 /-!
 # Theorem B: the golden mean is the only quadratic Pisot number in `𝒮`
 
-Milestone M3 of `plans/plan-dubD1.html`, the classification capstone: the first complete
-`𝒮`/`𝒵` verdict for a natural class of algebraic numbers.
+Milestone M3 of `plans/plan-dubD1.html`, the classification capstone: a complete `𝒮`/`𝒵`
+verdict for a natural class of algebraic numbers.
 
 A quadratic Pisot number `α` has a conjugate `β` with `|β| < 1`, `β ≠ 0`, and
 `α + β = a ∈ ℤ`, `α β = -b ∈ ℤ`.  Five cells exhaust the class, and four of them land in

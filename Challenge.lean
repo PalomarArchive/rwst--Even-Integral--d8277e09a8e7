@@ -131,8 +131,8 @@ noncomputable def xiDesign (α β : ℝ) : ℝ := -β / (α - β)
 
 /-! ### Theorem A
 
-[Dub06EO] Problem 5 asks whether `𝒮` has an element greater than `2`.  The problem stays open,
-but it loses its whole natural class of candidates. -/
+[Dub06EO] Problem 5 asks whether `𝒮` has an element greater than `2`.  Nothing here settles
+that problem, but it loses its whole natural class of candidates. -/
 
 /-- **Theorem A.**  No quadratic Pisot number greater than `2` lies in `𝒮`. -/
 theorem quadPisot_notMem_S_of_two_lt {α : ℝ} (h : IsQuadPisot α) (hα : 2 < α) :
@@ -145,8 +145,10 @@ theorem isQuadPisot_silver : IsQuadPisot (1 + Real.sqrt 2) := sorry
 
 /-! ### Theorem B
 
-The first complete `𝒮`/`𝒵` verdict for a natural class of algebraic numbers.  Five cells
-exhaust the quadratic Pisot numbers; four land in `𝒵` and the fifth is the golden mean. -/
+A complete `𝒮`/`𝒵` verdict for a natural class of algebraic numbers: five cells exhaust the
+quadratic Pisot numbers; four land in `𝒵` and the fifth is the golden mean.  Complete here is
+a property of the classification, not a claim about the literature — see the `limitations`
+entry in `formalization.yaml`, which records novelty as unknown. -/
 
 /-- **Theorem B.**  Among the quadratic Pisot numbers, membership in `𝒮` characterises the
 golden mean. -/
