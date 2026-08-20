@@ -1,0 +1,415 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+#
+# (C) 2026 Ralf Stephan, in collaboration with Claude Code.
+# Released under CC0 1.0 Universal (public-domain dedication).
+version: "v0.4"
+
+project:
+  name: "Even integral parts of powers of quadratic Pisot numbers"
+  description: >-
+    A Lean 4 / Mathlib development of a paper, which improves on a problem by Dubickas. 
+    Dubickas (Glasgow Math. J. 48 (2006), 331–336) splits the reals α > 1 in
+    two: α lies in 𝒵 when some real ξ ≠ 0 makes every integral part ⌊ξαⁿ⌋,
+    n ≥ 1, even, and in 𝒮 otherwise. At α = 3/2 this is Mahler's question, and
+    open; his Problem 5 asks whether 𝒮 has an element greater than 2. This
+    formalization decides 𝒮 versus 𝒵 for every quadratic Pisot number: the
+    golden mean is the only one in 𝒮, so none greater than 2 lies there and
+    Problem 5 loses its whole natural class of candidates, though the problem
+    itself stays open. The case that had resisted the source paper's four
+    constructions is α = 1 + √2, settled by an exact computation rather than an
+    estimate: with ξ = (2−√2)/4 one has ⌊ξ(1+√2)^(n+1)⌋ = Pₙ − [n odd] for the
+    Pell numbers P, so every integral part is even. The mechanism generalizes:
+    for a real quadratic pair with second conjugate in (−1,0), the closed-form
+    multiplier ξ = −β/(α−β) makes m divide ⌊ξαⁿ⌋ for every n ≥ 0 whenever m ∣ a
+    and m ∣ b−1 — an exact congruence, not a confinement of fractional parts —
+    and all but finitely many of those integral parts are then composite. The
+    informal account is the companion paper doi:10.13140/RG.2.2.20582.79689.
+    The Lean was written by an AI agent under the direction and review of the
+    author; there is no sorry outside the deliberate placeholders in
+    Challenge.lean, no project-defined axiom, no native_decide, and Mathlib is
+    the only Lake dependency.
+  authors:
+    - "Ralf Stephan"
+  license: "CC0-1.0"
+  responsible_maintainers:
+    - "Ralf Stephan"
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT, math.DS]
+  msc2020: ["11J71", "11K16", "11R06", "11B37", "11B39", "68V20"]
+
+status:
+  scope: >-
+    Complete, with no unproved step: the paper's Theorems A, B, C and D are
+    proved in full, clause by clause, and each conditional claim ships with an
+    instance of its hypothesis so that none is vacuous. Nothing is assumed from
+    the literature — the four cells of the classification that appear in
+    [Dub06EO] are reproved from Mathlib alone, so the classification carries no
+    citation and no cited-literature axiom.
+  # The development contains no sorry at all. These counts exclude the deliberate
+  # placeholders in Challenge.lean, which are the Comparator convention.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "SZ.quadPisot_notMem_S_of_two_lt"
+      file: "SZ/Classification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "SZ.isQuadPisot_silver"
+      file: "SZ/Classification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "SZ.quadPisot_mem_S_iff"
+      file: "SZ/Classification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "SZ.quadPisot_mem_MahlerZ"
+      file: "SZ/Classification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "SZ.isQuadPisot_golden"
+      file: "SZ/Classification.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "SZ.floor_silver_pell"
+      file: "SZ/Silver.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "SZ.even_floor_silver"
+      file: "SZ/Silver.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "SZ.silver_mem_MahlerZ"
+      file: "SZ/Silver.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "SZ.dvd_floor_of_neg"
+      file: "SZ/PellDesign.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "SZ.eventually_composite"
+      file: "SZ/QuadraticDesign.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+fidelity:
+  divergences: >-
+    The paper defines 𝒵 by even integral parts, the second of the two equivalent
+    forms of [Dub06EO] p. 331; SZ.MahlerZ is that form, with the source's
+    quantifier n ≥ 1, although every witness constructed here works from n = 0,
+    which is strictly stronger. A quadratic Pisot number is presented by its
+    symmetric functions (SZ.IsQuadPisot: β ≠ 0, |β| < 1, α + β = a, αβ = −b)
+    rather than by irreducibility; the two agree, but the argument that the
+    degree is then exactly 2 is prose in the docstring, not a formalized lemma.
+    Theorem C is stated with the index shifted, ⌊ξ(1+√2)^(n+1)⌋ = Pₙ − [n odd],
+    to avoid the paper's convention P₋₁ = 1, and SZ.even_floor_silver covers
+    n = 0 separately. Theorem D's hypothesis is the structure SZ.Pair together
+    with β < 0; its "composite" is ¬ Prime ⌊ξαⁿ⌋ ∧ 1 < ⌊ξαⁿ⌋ and its "all but
+    finitely many" is ∀ᶠ n in Filter.atTop. Lemma names follow the development,
+    not the paper's numbering, and the section 5 cells are proved by elementary
+    arguments that differ from the published ones: an explicit even greedy in
+    place of Tijdeman's nested intervals, and an explicit congruence mod 6 in
+    place of a limit.
+
+sources:
+  - title: "Even integral parts of powers of quadratic Pisot numbers"
+    authors: ["Ralf Stephan"]
+    type: paper
+    id: "https://doi.org/10.13140/RG.2.2.20582.79689"
+    location: "Theorems A, B, C, D"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      The source of record: its Theorems A–D are exactly the ten compared
+      declarations. Paper and formalization are by the same author, were
+      developed together, and are mutually faithful. Novelty was established
+      before any claim, at gate G-1 of the project plan (2026-08-19, artifact
+      plans/note-dubD1-G1.html): the forward-citation lane of [Dub06EO] is
+      complete rather than sampled — five citing works in twenty years, all
+      read, with OpenCitations v2, OpenAlex and Crossref agreeing on the four
+      DOI-indexed ones — plus the Dubickas 𝒮/𝒵 corpus, 242 local PDFs and OEIS,
+      all negative.
+
+  - title: "Even and odd integral parts of powers of a real number"
+    authors: ["Arturas Dubickas"]
+    type: paper
+    id: "https://doi.org/10.1017/S0017089506003090"
+    location: "Glasgow Math. J. 48 (2006), 331–336; Thm 1(i),(iii),(iv), Thm 2(ii), Thm 6, Problem 5"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Defines 𝒮 and 𝒵 and poses Problem 5. Four of the five cells of the
+      classification restate its Theorems 1(iii), 1(i), 1(iv) and 2(ii), but all
+      four are reproved from scratch in SZ/ rather than cited or assumed, and
+      neither the classification nor any of its consequences is a result of this
+      paper — hence background. Its Theorem 6 is the closest antecedent of the
+      designed congruence: it confines the fractional parts near 1/|P(1)| with an
+      ε-dependent multiplier, where Theorem D gives an exact congruence from a
+      closed-form ξ ∈ ℚ(α) by a different route.
+
+  - title: "On the limit points of the fractional parts of powers of Pisot numbers"
+    authors: ["Arturas Dubickas"]
+    type: paper
+    location: "Arch. Math. (Brno) 42 (2006), no. 2, 151–158; Thm 2, and its proof, p. 155"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Source of the Dubickas–Zaimi multiplier ξ = 1/(P′(α)(α−1)), used in fully
+      explicit form and with no limit for the 1 + √3 cell, and the reference
+      against which SZ/Silver.lean discusses the two-point limit set {0,1} of the
+      1 + √2 orbit. Its Theorem 2 carries the hypothesis deg f < deg α, which that
+      discussion states. No DOI confirmed.
+
+  - title: "An unsolved problem on the powers of 3/2"
+    authors: ["Kurt Mahler"]
+    type: paper
+    location: "J. Austral. Math. Soc. Ser. A 8 (1968), 313–321"
+    relationship: background
+    author_endorsement: "n/a"
+    note: >-
+      The question that makes the dichotomy interesting: whether 3/2 lies in 𝒵.
+      Stated in SZ/Defs.lean as SZ.MahlerQuestion and nowhere assumed; this
+      development proves nothing about it.
+
+  - title: "Note on Mahler's 3/2-problem"
+    authors: ["Robert Tijdeman"]
+    type: paper
+    location: "K. Norske Vidensk. Selsk. Skr. 16 (1972), 1–4"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      The construction behind the α ≥ 3 cell, not used as stated: SZ/Tijdeman.lean
+      runs an explicit even greedy x₀ = 2, x_{n+1} = 2⌈αxₙ/2⌉ on the
+      even-integral-part form, in place of nested intervals on the fractional-part
+      form. Cited through [Dub06EO] Thm 1(i); not obtained, and no formalized
+      argument depends on its text.
+
+related_formalizations: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5"]
+      framework: "Claude Code"
+      cost:
+        wall_time: 3 hours
+      role: >-
+        Sole author of the Lean: the nine modules of SZ/, the Comparator
+        challenge and solution modules, and the companion paper. Used with the
+        lean-lsp MCP server for goal inspection, Mathlib search and tactic
+        trials, driven turn by turn from a written plan that fixed the targets,
+        the cell decomposition and the hygiene gates. Per-session model ids were
+        not logged for the earlier milestones; Opus-class models throughout.
+    - method: manual
+      models: []
+      role: >-
+        The author chose the problem and the route, reviewed the statements
+        against the source paper, and takes sole responsibility for the
+        mathematical content. No language model is listed as a co-author.
+  spend_usd: "subscription-based usage ($100/month subscription; no separate API spend)"
+  notes: >-
+    Two independent checks ship with the repository: SZ/checks/d1check2.py
+    recomputes the orbits, the cell bookkeeping and an exhaustive degree-2/3/4
+    sweep in exact arithmetic, sharing no code with the Lean; and `lake test`
+    runs leanprover/comparator on comparator.json, re-deriving the axiom list
+    from a kernel replay of a fresh export. Cost, wall time and hardware were not
+    recorded.
+
+review:
+  status: self-assessed
+  reviewers:
+    - "Ralf Stephan"
+  notes: >-
+    The author directed the work and checked the statements against the source
+    paper. No independent review: the agent that produced the proofs also ran the
+    faithfulness passes, and no external referee has read the development or the
+    paper.
+
+limitations:
+  - >-
+    The compared theorems depend on propext, Classical.choice and Quot.sound and
+    nothing else. There is no sorry outside the deliberate placeholders in
+    Challenge.lean, no project-defined axiom and no native_decide. Challenge.lean
+    fixes no definition holes, so no compared statement can be hollowed out by a
+    definition value supplied elsewhere.
+  - >-
+    Residual limits of the G-1 novelty search: two peripheral references not
+    obtained and two unread; no zbMATH or MathSciNet review-text sweep, so a
+    non-DOI citer that only a subscription index would surface is not excluded;
+    the recreational literature sampled, not exhausted.
+  - >-
+    Not formalized: the paper's Appendix B (a degree-d criterion, its no-go
+    boundary, an exhaustive degree-2/3/4 sweep), the converse half of Remark 2.4,
+    and Remark 6.2's observation that the symmetric-function presentation of a
+    quadratic Pisot number forces the degree to be exactly 2 — that argument is
+    given in prose in the SZ.IsQuadPisot docstring in Challenge.lean.
+  - >-
+    Problem 5 and Mahler's question both remain open; this work eliminates a class
+    of candidates for the former and proves nothing about the latter.
+  - >-
+    SZ/ proves more than is compared: the five individual cells, the instances
+    2 + √5 and 3 + √10 of the designed congruence, and the limit set of the 1 + √2
+    orbit are in the repository but not named in comparator.json.
+
+alignment:
+  namespace: "SZ"
+  statements:
+    # --- the four lettered theorems: every clause compared by Comparator ---
+    - source: "Theorem A: no quadratic Pisot number greater than 2 lies in 𝒮 (also §6, after Thm 6.3)"
+      lean: "SZ.quadPisot_notMem_S_of_two_lt"
+      module: "Challenge (statement), Solution / SZ.Classification (proof)"
+      status: proved
+      note: >-
+        The headline: [Dub06EO] Problem 5 loses its whole natural class of
+        candidates. A corollary of Theorem B, since the golden mean is < 2.
+    - source: "Theorem A is not vacuous: 1 + √2 = 2.414… is a quadratic Pisot number"
+      lean: "SZ.isQuadPisot_silver"
+      module: "Challenge (statement), Solution / SZ.Classification (proof)"
+      status: proved
+      note: "Puts the case [Dub06EO] leaves open inside the class Theorem A speaks about."
+    - source: "Theorem B (= Thm 6.3): a quadratic Pisot number lies in 𝒮 iff it is the golden mean"
+      lean: "SZ.quadPisot_mem_S_iff"
+      module: "Challenge (statement), Solution / SZ.Classification (proof)"
+      status: proved
+      note: "Proved by the five-cell decomposition of §5; the cells are the seven entries below."
+    - source: "Theorem B, second sentence: every other quadratic Pisot number lies in 𝒵"
+      lean: "SZ.quadPisot_mem_MahlerZ"
+      module: "Challenge (statement), Solution / SZ.Classification (proof)"
+      status: proved
+      note: "The 𝒵 half, stated separately so the reader need not unfold the set difference."
+    - source: "Theorem B is not vacuous on its right-hand side: φ is a quadratic Pisot number"
+      lean: "SZ.isQuadPisot_golden"
+      module: "Challenge (statement), Solution / SZ.Classification (proof)"
+      status: proved
+      note: "With Theorem B this gives φ ∈ 𝒮, i.e. Thm 5.4 back again."
+    - source: "Theorem C, the orbit: ⌊ξ(1+√2)ⁿ⌋ = P_{n−1} − [n even], ξ = (2−√2)/4 (§4)"
+      lean: "SZ.floor_silver_pell"
+      module: "Challenge (statement), Solution / SZ.Silver (proof)"
+      status: proved
+      note: >-
+        Stated with the index shifted, ⌊ξ(1+√2)^(n+1)⌋ = Pₙ − [n odd], to avoid
+        the paper's convention P₋₁ = 1. First terms 0,0,0,2,4,12,28,70,168.
+    - source: "Theorem C, the parity: every one of those integral parts is even"
+      lean: "SZ.even_floor_silver"
+      module: "Challenge (statement), Solution / SZ.Silver (proof)"
+      status: proved
+      note: "Covers n = 0, which the shifted identity does not."
+    - source: "Theorem C, the conclusion: 1 + √2 ∈ 𝒵"
+      lean: "SZ.silver_mem_MahlerZ"
+      module: "Challenge (statement), Solution / SZ.Silver (proof)"
+      status: proved
+      note: "The paper's headline instance; the witness is the explicit ξ = (2−√2)/4."
+    - source: "Theorem D (= Thm 3.2), designed total divisibility: m ∣ a, m ∣ b−1 ⟹ m ∣ ⌊ξαⁿ⌋ for all n ≥ 0"
+      lean: "SZ.dvd_floor_of_neg"
+      module: "Challenge (statement), Solution / SZ.PellDesign (proof)"
+      status: proved
+      note: >-
+        An exact congruence from a closed-form ξ ∈ ℚ(α), where [Dub06EO] Thm 6
+        gives an ε-confinement with an ε-dependent multiplier.
+    - source: "Theorem D, second sentence (= Prop 3.4): for m ≥ 2 all but finitely many ⌊ξαⁿ⌋ are composite"
+      lean: "SZ.eventually_composite"
+      module: "Challenge (statement), Solution / SZ.QuadraticDesign (proof)"
+      status: proved
+      note: "\"Composite\" is ¬ Prime ⌊ξαⁿ⌋ ∧ 1 < ⌊ξαⁿ⌋; \"all but finitely many\" is ∀ᶠ n in atTop."
+
+    # --- definitions restated in Challenge.lean, each forced by a compared statement ---
+    - source: "The set 𝒵 (§1.1, eq. (1.1); [Dub06EO] p. 331)"
+      lean: "SZ.MahlerZ"
+      module: "Challenge (statement), SZ.Defs (definition)"
+      status: proved
+      note: "Even-integral-part form, quantifier n ≥ 1; the fractional-part form differs by ξ ↦ 2ξ."
+    - source: "The set 𝒮, the complement of 𝒵 in (1,∞) (§1.1)"
+      lean: "SZ.S"
+      module: "Challenge (statement), SZ.Defs (definition)"
+      status: proved
+      note: "{α | 1 < α} \\ MahlerZ."
+    - source: "Definition 6.1, a quadratic Pisot number"
+      lean: "SZ.IsQuadPisot"
+      module: "Challenge (statement), SZ.Classification (definition)"
+      status: proved
+      note: >-
+        By symmetric functions, not irreducibility. Remark 6.2's argument that the
+        degree is then exactly 2 is prose in the Challenge docstring, not formalized.
+    - source: "The golden mean φ = (1+√5)/2"
+      lean: "SZ.golden"
+      module: "Challenge (statement), SZ.GoldenS (definition)"
+      status: proved
+      note: "The root exceeding 1 of x² = x + 1."
+    - source: "The Pell numbers P₀ = 0, P₁ = 1, P_{n+2} = 2P_{n+1} + Pₙ (§4)"
+      lean: "SZ.pell"
+      module: "Challenge (statement), SZ.Silver (definition)"
+      status: proved
+      note: "The only compared definition compiled by pattern matching."
+    - source: "A real quadratic pair: eq. (3.1), α > 1 and |β| < 1 the roots of x² − ax − b"
+      lean: "SZ.Pair"
+      module: "Challenge (statement), SZ.PellDesign (definition)"
+      status: proved
+      note: "Carries α + β = a and αβ = −b, so no square root is ever constructed."
+    - source: "The designed multiplier ξ = −β/(α−β), eq. (3.2)"
+      lean: "SZ.xiDesign"
+      module: "Challenge (statement), SZ.PellDesign (definition)"
+      status: proved
+      note: "Satisfies 0 < ξ < 1 for β < 0; equals (2−√2)/4 at α = 1 + √2."
+
+    # --- load-bearing, not compared ---
+    - source: "Lemma 2.1, the trace identity: uαⁿ + vβⁿ is the integer recurrence"
+      lean: "SZ.rec2_real"
+      module: "SZ.Trace"
+      status: proved
+      note: "The arithmetic half of the design; everything producing a member of 𝒵 factors through it."
+    - source: "Lemma 2.3, the alternating pattern mod m, and Remark 2.4's 𝔽₂ criterion"
+      lean: "SZ.rec2_dvd_sub"
+      module: "SZ.Trace"
+      status: proved
+      note: >-
+        Seeds T₀ = 1, T₁ = 0 give 1,0,1,0,… mod m when m ∣ A and m ∣ B−1. Only the
+        forward half of Remark 2.4 is formalized.
+    - source: "Proposition 3.1, the exact floor identity for a negative second conjugate"
+      lean: "SZ.floorNeg"
+      module: "SZ.PellDesign"
+      status: proved
+      note: "⌊ξαⁿ⌋ = Tₙ − [n even] for every n ≥ 0, with no threshold. Theorem D follows."
+    - source: "Proposition 5.1 ([Dub06EO] Thm 1(iii), quadratic case): positive second conjugate"
+      lean: "SZ.mem_MahlerZ_of_pos"
+      module: "SZ.PellDesign"
+      status: proved
+      note: "Cell 1 of five. Reproved, not cited."
+    - source: "Theorem 5.2 ([Dub06EO] Thm 1(i), after Tijdeman): every real α ≥ 3 lies in 𝒵"
+      lean: "SZ.mem_MahlerZ_of_three_le"
+      module: "SZ.Tijdeman"
+      status: proved
+      note: "Cell 2. By an explicit even greedy rather than nested intervals."
+    - source: "Proposition 5.3 ([Dub06EO] Thm 1(iv) at α = 1+√3): the confinement cell"
+      lean: "SZ.oneAddSqrtThree_mem_MahlerZ"
+      module: "SZ.QuadThm6"
+      status: proved
+      note: "Cell 4. From Sₙ ≡ 2 (mod 6) and ξ = 1/3; no limit is taken."
+    - source: "Theorem 5.4 ([Dub06EO] Thm 2(ii) at d = 2, r = 1): the golden mean lies in 𝒮"
+      lean: "SZ.golden_mem_S"
+      module: "SZ.GoldenS"
+      status: proved
+      note: "Cell 5, the only 𝒮 cell. Mod 2 the recurrence is Fibonacci, of period 3."

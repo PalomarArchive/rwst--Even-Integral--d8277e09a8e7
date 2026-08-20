@@ -14,10 +14,15 @@ The counterpart of `Challenge.lean`.  Where the challenge *states* the certified
 that the constants comparator is asked about are present in this module's environment with their
 genuine proofs and their genuine definitional dependencies:
 
-* `SZ.quadPisot_mem_S_iff` — Theorem B, the quadratic Pisot classification
+* `SZ.quadPisot_notMem_S_of_two_lt`, `SZ.isQuadPisot_silver` — Theorem A, the consequence for
+  [Dub06EO] Problem 5, and the instance that keeps it from being vacuous
   (`SZ/Classification.lean`);
-* `SZ.floor_silver_pell` — Theorem C, the Pell orbit of `1 + √2` (`SZ/Silver.lean`);
-* `SZ.dvd_floor_of_neg` — Theorem D, designed total divisibility (`SZ/PellDesign.lean`).
+* `SZ.quadPisot_mem_S_iff`, `SZ.quadPisot_mem_MahlerZ`, `SZ.isQuadPisot_golden` — Theorem B, the
+  quadratic Pisot classification in both directions (`SZ/Classification.lean`);
+* `SZ.floor_silver_pell`, `SZ.even_floor_silver`, `SZ.silver_mem_MahlerZ` — Theorem C, the Pell
+  orbit of `1 + √2`, its parity, and `1 + √2 ∈ 𝒵` (`SZ/Silver.lean`);
+* `SZ.dvd_floor_of_neg` — Theorem D, designed total divisibility (`SZ/PellDesign.lean`) — and
+  `SZ.eventually_composite`, its arithmetic corollary (`SZ/QuadraticDesign.lean`).
 
 These two imports are the two roots of the development's import graph, so this module's
 environment is the whole of `SZ/`: `SZ.Classification` pulls in `SZ.Silver`, `SZ.Tijdeman`,

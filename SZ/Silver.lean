@@ -154,8 +154,10 @@ theorem even_floor_silver (n : ℕ) :
 
 /-- **Report §E.3's corner.**  The fractional parts of the witness orbit sit within
 `ξ̄ |ᾱ|ⁿ` of `1` at even `n` and of `0` at odd `n`; since `|ᾱ| = √2 - 1 < 1`, the limit
-set is the two-point set `{0,1}` — the minimum possible for a Pisot number that is not
-strong ([DubA06] Thm 2) — while every integral part stays even. -/
+set is the two-point set `{0,1}` — while every integral part stays even.  ([DubA06] Thm 2
+bounds the limit set of `{ξ αⁿ}` for a Pisot `α` and `ξ = f(α)` with `deg f < deg α`; two
+points is the least this witness can achieve, not a general lower bound, since Thm 2(i)
+allows a single limit point in `(0,1)`.) -/
 theorem fract_silver (n : ℕ) :
     |Int.fract ((2 - Real.sqrt 2) / 4 * (1 + Real.sqrt 2) ^ n)
       - (if n % 2 = 0 then 1 else 0)|

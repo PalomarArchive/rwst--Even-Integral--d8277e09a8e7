@@ -31,10 +31,12 @@ lean_lib SZ where
 /-- The trusted statement of record: the certified theorems stated against Mathlib alone,
 with `sorry` proofs.  Consumed by `comparator`, never imported by the development.
 
-One module suffices here: of the seven definitions the certified statements mention, six are
-plain one-liners and the seventh, `SZ.pell`, generates its equation-compiler auxiliaries afresh
-in this module exactly as it does in `SZ/Silver.lean`, so there is no matcher sharing whose
-module structure the challenge would have to mirror. -/
+It states every lettered theorem of the paper, clause by clause, and leaves no definition
+unspecified — `comparator.json` has no `definition_names`.  One module suffices: of the seven
+definitions the certified statements mention, six are plain one-liners and the seventh,
+`SZ.pell`, generates its equation-compiler auxiliaries afresh in this module exactly as it does
+in `SZ/Silver.lean`, so there is no matcher sharing whose module structure the challenge would
+have to mirror. -/
 lean_lib Challenge where
 
 /-- The development, re-exported for `comparator` to compare against `Challenge`.  Two imports
@@ -45,22 +47,22 @@ lean_lib Solution where
 
 /-! ## `lake test`: certify the challenge/solution pair with `leanprover/comparator`
 
-`lake test` runs comparator once per config in `comparator/`, checking that the solution
-module proves the exact statements of `Challenge`, within the axioms each config permits, and
-that the resulting environment is re-accepted by the Lean kernel.
+`lake test` runs comparator on `comparator.json`, checking that the solution module proves the
+exact statements of `Challenge`, within the axioms that file permits, and that the resulting
+environment is re-accepted by the Lean kernel.
 
 Comparator needs three binaries.  `lake build comparator lean4export` produces two of
 them; `landrun` must be installed once by hand (Go, Linux/Landlock only).  Each is
 overridable via `COMPARATOR_BIN`, `COMPARATOR_LEAN4EXPORT`, `COMPARATOR_LANDRUN`.
-See `comparator/README.md`.
+See `COMPARATOR.md`.
 -/
 
-/-- The comparator configs run by `lake test`, unless overridden by `lake test -- <cfg>…`.
+/-- The comparator config run by `lake test`, unless overridden by `lake test -- <cfg>…`.
 
-One config per lettered theorem of the paper, so that a failure names the claim it belongs to.
-Every config permits exactly the three axioms of classical Lean.  See `comparator/README.md`. -/
+A single file, as the submission format requires: it names both modules, all ten compared
+theorems, and the three axioms of classical Lean.  See `COMPARATOR.md`. -/
 def comparatorConfigs : Array String :=
-  #["comparator/classification.json", "comparator/silver.json", "comparator/design.json"]
+  #["comparator.json"]
 
 /-- Resolve a binary: `$envVar` if set, else the first candidate path that exists, else
 whatever `PATH` yields.  `none` if it cannot be found at all. -/

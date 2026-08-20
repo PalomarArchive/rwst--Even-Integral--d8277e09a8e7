@@ -40,8 +40,9 @@ and `ᾱ = 1 - √3 ∈ (-1,0)` gives `(2 - ᾱⁿ)/3 ∈ [1/3, 1)`.  Writing `S
 
 * [Dub06EO] A. Dubickas, *Even and odd integral parts of powers of a real number*,
   Glasgow Math. J. **48** (2006), 331–336, Theorem 1(iv).
-* [DubA06] A. Dubickas, *Arithmetical properties of linear recurrent sequences*, Archivum
-  Mathematicum **42** (2006) — the `ξ = 1/(P'(α)(α-1))` confinement.
+* [DubA06] A. Dubickas, *On the limit points of the fractional parts of powers of Pisot
+  numbers*, Arch. Math. (Brno) **42** (2006), no. 2, 151–158 — the
+  `ξ = 1/(P'(α)(α-1))` confinement.
 -/
 
 namespace SZ

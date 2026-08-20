@@ -51,8 +51,8 @@ Every declaration is `[propext, Classical.choice, Quot.sound]` or less.  No cite
 `dub06_quadratic_classification`.
 
 This is not a claim about the source but a checked property: `lake test` runs
-`leanprover/comparator` on the three configs in `comparator/`, which re-derives the axiom list
-from a fresh kernel replay of the exported environment.  See `comparator/README.md`.
+`leanprover/comparator` on `comparator.json`, which re-derives the axiom list from a fresh
+kernel replay of the exported environment.  See `COMPARATOR.md`.
 
 ## Cross-check
 

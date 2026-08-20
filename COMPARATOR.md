@@ -19,7 +19,7 @@ verifies:
    `α` in `𝒵`; `|β| < 1` dropped from `Pair`, so that it no longer describes a Pisot number;
    `IsQuadPisot` weakened to allow `β = 0`, so that the classification quietly acquires the
    rational integers — is caught here.
-2. **Axiom discipline** — the proofs reach for no axiom outside the config's
+2. **Axiom discipline** — the proofs reach for no axiom outside `comparator.json`'s
    `permitted_axioms`.
 3. **Kernel replay** — the exported solution environment is re-accepted from scratch by the
    Lean kernel: `lean4export` writes it out, and comparator replays it into a fresh
@@ -27,78 +27,78 @@ verifies:
 
 Auditing the certified claims therefore reduces to **reading one file**, `Challenge.lean`.
 
-## The three configs
+## `comparator.json`
+
+The submission format allows exactly one config file, so `comparator.json` is the whole
+specification of what is mechanically checked: the two module names, the ten compared theorems,
+and the three permitted axioms. Beyond those four required keys it carries only
+`enable_nanoda: false` — nominally optional, but the pinned `comparator` v4.33.0-rc1 rejects the
+file without it (`Comparator.Config.enable_nanoda: Bool expected`). There is no
+`definition_names`, on which see below.
 
 The paper — *Even integral parts of powers of quadratic Pisot numbers*,
 [doi:10.13140/RG.2.2.20582.79689](https://doi.org/10.13140/RG.2.2.20582.79689) — states four
-lettered theorems, and they are not independent. The configs name the **smallest subset of
-A–D that pulls in all of A–D**: one theorem each for B, C and D, and one config each, so that
-a failure names the claim it belongs to.
+lettered theorems. Each is certified in full, clause by clause:
 
-| Config | Paper | Theorem name | Source module |
-| --- | --- | --- | --- |
-| `classification.json` | Theorem B | `SZ.quadPisot_mem_S_iff` | `SZ/Classification.lean` |
-| `silver.json` | Theorem C | `SZ.floor_silver_pell` | `SZ/Silver.lean` |
-| `design.json` | Theorem D | `SZ.dvd_floor_of_neg` | `SZ/PellDesign.lean` |
+| Paper | Compared names | Source module |
+| --- | --- | --- |
+| Theorem A | `SZ.quadPisot_notMem_S_of_two_lt`, `SZ.isQuadPisot_silver` | `SZ/Classification.lean` |
+| Theorem B | `SZ.quadPisot_mem_S_iff`, `SZ.quadPisot_mem_MahlerZ`, `SZ.isQuadPisot_golden` | `SZ/Classification.lean` |
+| Theorem C | `SZ.floor_silver_pell`, `SZ.even_floor_silver`, `SZ.silver_mem_MahlerZ` | `SZ/Silver.lean` |
+| Theorem D | `SZ.dvd_floor_of_neg`, `SZ.eventually_composite` | `SZ/PellDesign.lean`, `SZ/QuadraticDesign.lean` |
 
-**Every config permits exactly the same three axioms** — `propext`, `Quot.sound`,
-`Classical.choice`, the classical core of Lean, "std3". That uniformity *is* the claim: no
-statement certified here rests on a `sorry`, on cited literature, or on native compilation.
-It is not a formality — were any of these proofs to start leaning on a cited result,
-comparator would report `Illegal axiom detected` for the config that covers it, which is how a
-regression in the trust base gets caught rather than by inspection of the prose.
+A theorem with hypotheses can be true and empty, so each conditional claim is shipped with an
+instance of its hypothesis: `isQuadPisot_silver` puts `1 + √2 = 2.414…` in the class Theorem A
+speaks about — above `2`, and the case [Dub06EO] leaves open — and `isQuadPisot_golden` realises
+the right-hand side of Theorem B, so that its `𝒮` cell is not empty. Both are one-line
+statements about a named real number, and both are compared.
+
+### No definition holes
+
+`comparator.json` omits `definition_names`, so it defaults to empty and every definition the
+compared statements mention is given its value in `Challenge.lean` itself: `SZ.MahlerZ`,
+`SZ.S`, `SZ.IsQuadPisot`, `SZ.golden`, `SZ.pell`, `SZ.Pair`, `SZ.xiDesign`. None is left for
+the solution to supply.
+
+That is deliberate. A definition hole shifts part of the mathematical content out of the file a
+reader audits and into the development, and the reader then has to check that the value the
+solution chose does not trivialise the theorems constrained by it — `MahlerZ` instantiated as
+`Set.univ`, say, would satisfy `silver_mem_MahlerZ` while saying nothing. Here there is nothing
+to check: the seven definitions are the ordinary ones, written out, each with a docstring giving
+its mathematical meaning — including, for `SZ.IsQuadPisot`, the argument that its
+symmetric-function presentation forces the degree to be exactly `2`, so that it is the standard
+notion and not a convenient surrogate.
+
+**All three axioms are the classical core of Lean** — `propext`, `Quot.sound`,
+`Classical.choice`, "std3" — and nothing else is permitted. That *is* the claim: no statement
+certified here rests on a `sorry`, on cited literature, or on native compilation. It is not a
+formality — were any of these proofs to start leaning on a cited result, comparator would report
+`Illegal axiom detected`, which is how a regression in the trust base gets caught rather than by
+inspection of the prose.
 
 Unlike a development whose headline theorem is discharged by a computation, this one has no
 quarantine to describe:
 
 ```sh
-grep -c native_decide ../SZ/*.lean      # zero, in every module
+grep -c native_decide SZ/*.lean      # zero, in every module
 ```
 
-so there is no second solution module, no expensive config, and no boundary between what is
-machine-checked and what comparator can reach. The five cells of the classification — the
-strong-Pisot cell, Tijdeman's `α ≥ 3` cell, the two sporadic cells `1+√2` and `1+√3`, and the
-golden mean on the `𝒮` side — are all *proved* in `SZ/`, so `[Dub06EO]` appears in the
-docstrings and nowhere in the axiom lists.
-
-## Why three configs and not four: the omitted statements, and their derivations
-
-Theorem A is a corollary of Theorem B, and the closing clause of each of Theorems C and D is a
-corollary of its opening one. Certifying `{B, C, D}` therefore certifies all four. Nothing is
-hidden by the reduction; each derivation is a few lines, and here they are.
-
-**Theorem A — no quadratic Pisot number greater than `2` lies in `𝒮` — from Theorem B.**
-Since `√5 < 3`, the golden mean `φ = (1+√5)/2` is less than `2`. A quadratic Pisot number
-`α > 2` therefore satisfies `α ≠ φ`, and `quadPisot_mem_S_iff` gives `α ∉ 𝒮`. This is the
-paper's headline, the one that costs [Dub06EO] Problem 5 — *is there an element of `𝒮`
-greater than `2`?* — its whole natural class.
-
-The repository records the corollary as `SZ.quadPisot_notMem_S_of_two_lt`. Certifying it
-directly, rather than through `B`, costs one line: add the name to
-`comparator/classification.json` and restate it in `Challenge.lean`. It is left out only
-because the brief here was the minimal target set.
-
-**Theorem C's remaining clauses — every `⌊ξ(1+√2)ⁿ⌋` is even, hence `1 + √2 ∈ 𝒵` — from the
-Pell identity.** From `P₀ = 0`, `P₁ = 1` and `P_{n+2} = 2P_{n+1} + P_n` one gets
-`P_{n+2} ≡ P_n (mod 2)`, hence `P_n ≡ n (mod 2)` for every `n`, so `P_n − [n odd]` is even.
-By `floor_silver_pell` those integers are exactly the integral parts `⌊ξ(1+√2)^{n+1}⌋`, and
-`ξ = (2−√2)/4 ≠ 0` — which is the definition of `1 + √2 ∈ 𝒵`, whose quantifier is `n ≥ 1`.
-
-**Theorem D's closing clause — all but finitely many `⌊ξαⁿ⌋` are composite — from the
-divisibility.** `β < 0 < α − β` makes `ξ = −β/(α−β)` positive, and `α > 1`, so `ξαⁿ → ∞` and
-`⌊ξαⁿ⌋ > m` from some point on. An integer exceeding `m ≥ 2` and divisible by `m` is
-composite.
-
-The repository records these too — `SZ.silver_mem_MahlerZ`, `SZ.even_floor_silver`,
-`SZ.eventually_composite` — and any of them can be added to the corresponding config the same
-way.
+so there is no second solution module and no boundary between what is machine-checked and what
+comparator can reach. The five cells of the classification — the strong-Pisot cell, Tijdeman's
+`α ≥ 3` cell, the two sporadic cells `1+√2` and `1+√3`, and the golden mean on the `𝒮` side —
+are all *proved* in `SZ/`, so `[Dub06EO]` appears in the docstrings and nowhere in the axiom
+lists.
 
 ## What the challenge deliberately does *not* restate
 
-`Challenge.lean` re-declares seven objects: `SZ.MahlerZ` and `SZ.S`, the two sets under study;
-`SZ.IsQuadPisot` and `SZ.golden`, which Theorem B quantifies over; `SZ.pell`, the sequence
-Theorem C computes; and `SZ.Pair` with `SZ.xiDesign`, the hypothesis and the closed-form
-multiplier of Theorem D. Nothing else.
+`Challenge.lean` re-declares seven objects, and each is forced by the type of a certified
+statement rather than introduced for convenience: `SZ.MahlerZ` and `SZ.S`, the two sets under
+study; `SZ.IsQuadPisot` and `SZ.golden`, which Theorems A and B quantify over; `SZ.pell`, the
+sequence Theorem C computes; and `SZ.Pair` with `SZ.xiDesign`, the hypothesis and the
+closed-form multiplier of Theorem D. Nothing else. Each carries a docstring giving its ordinary
+mathematical meaning — including, for `SZ.IsQuadPisot`, the argument that its symmetric-function
+presentation forces the degree to be exactly `2`, so that it is the standard notion and not a
+convenient surrogate.
 
 The machinery does not appear there — not the integer recurrence `SZ.rec2` that drives every
 proof, not the exact floor identity `SZ.floorNeg` it feeds, not the even greedy of
@@ -137,17 +137,17 @@ go build -o ~/.local/bin/landrun cmd/landrun/main.go   # ensure ~/.local/bin is 
 
 ```sh
 lake build Challenge Solution                 # prebuild: the sandbox has no network
-lake test                                     # runs comparator on all three configs
+lake test                                     # runs comparator on comparator.json
 ```
 
-A successful run prints `Your solution is okay!` once per config. To run a single config:
+A successful run prints `Your solution is okay!`. Equivalently, invoke the binary directly:
 
 ```sh
-lake test -- comparator/silver.json
+.lake/packages/comparator/.lake/build/bin/comparator comparator.json
 ```
 
-The whole library is cheap — `SZ/` builds in a few seconds on top of Mathlib — so there is no
-reason to run the configs selectively other than to isolate a failure.
+The whole library is cheap — `SZ/` builds in a few seconds on top of Mathlib — so a full run
+costs little.
 
 Each binary can be overridden by environment variable — `COMPARATOR_BIN`,
 `COMPARATOR_LEAN4EXPORT`, `COMPARATOR_LANDRUN` — which is also how to substitute

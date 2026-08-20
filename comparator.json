@@ -1,0 +1,18 @@
+{
+    "challenge_module": "Challenge",
+    "solution_module": "Solution",
+    "theorem_names": [
+        "SZ.quadPisot_notMem_S_of_two_lt",
+        "SZ.isQuadPisot_silver",
+        "SZ.quadPisot_mem_S_iff",
+        "SZ.quadPisot_mem_MahlerZ",
+        "SZ.isQuadPisot_golden",
+        "SZ.floor_silver_pell",
+        "SZ.even_floor_silver",
+        "SZ.silver_mem_MahlerZ",
+        "SZ.dvd_floor_of_neg",
+        "SZ.eventually_composite"
+    ],
+    "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+    "enable_nanoda": false
+}
